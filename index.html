@@ -5,7 +5,7 @@
 <meta charset="utf-8">
       <meta name="google-site-verification" content="SHe42GjrggpdmVgXNcbG3D2QyVxjQZDamwH3WVQQE_U" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACTIVE AERO</title>
+<title>RACENTRA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -96,8 +96,15 @@
   /* wing */
   .wing{position:absolute; right:clamp(16px,6vw,100px); top:50%; transform:translateY(-62%); width:clamp(180px,30vw,430px); z-index:1}
   .wing svg{width:100%; height:auto; overflow:visible}
-  .flap{transform-origin:60px 78px; transform-box:view-box; transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-  .wing.open .flap{transform:rotate(-24deg)}
+.flap {
+    transform-origin: 150px 78px;
+    transform-box: view-box;
+    transition: transform 0.22s cubic-bezier(.2,.8,.3,1);
+}
+
+.wing.open .flap {
+    transform: rotate(24deg);
+}
   .drs{
     position:absolute; left:50%; bottom:-34px; transform:translateX(-50%);
     font:italic 800 20px "Barlow Condensed",Impact,sans-serif; letter-spacing:.08em; color:var(--mute);
@@ -141,7 +148,7 @@
     <div class="drs" id="drs">DRS CLOSED</div>
   </div>
 
-  <h1><span>Active</span><span>Aero</span></h1>
+  <h1>RACENTRA</h1>
   <p class="sub">Wing open, lights out. Your game is ready on the grid.</p>
 
   <div class="actions">
@@ -162,10 +169,13 @@
   const drs = document.getElementById("drs");
   const msg = document.getElementById("msg");
 
-  function setWing(open){
+function setWing(open) {
     wing.classList.toggle("open", open);
-    drs.textContent = open ? "DRS OPEN" : "DRS CLOSED";
-  }
+
+    drs.textContent = open
+        ? "DRS OPEN"
+        : "DRS CLOSED";
+}
   go.addEventListener("mouseenter", () => setWing(true));
   go.addEventListener("mouseleave", () => { if(!go.disabled) setWing(false); });
   go.addEventListener("focus", () => setWing(true));
