@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://activeaero.pages.dev/monza">🏎️ PLAY MONZA</a>
+  <a href="https://racentra.pages.dev/monza">🏎️ PLAY MONZA</a>
   &nbsp; • &nbsp;
-  <a href="https://activeaero.pages.dev/spa">🏁 PLAY SPA</a>
+  <a href="https://racentra.pages.dev/spa">🏁 PLAY SPA</a>
 </p>
 
 ---
@@ -35,15 +35,15 @@ Experience racing on some iconic motorsport-inspired destinations.
   <tr>
     <td align="center" width="50%">
       <h3>🇮🇹 MONZA</h3>
-      <img src="https://placehold.co/600x300/101827/38bdf8?text=MONZA" alt="Monza circuit preview" width="100%">
+      <img src="monza.jpg" alt="Monza circuit preview" width="100%">
       <p>Experience the Italian racing atmosphere.</p>
-      <a href="https://activeaero.pages.dev/monza"><strong>PLAY MONZA →</strong></a>
+      <a href="https://racentra.pages.dev/monza"><strong>PLAY MONZA →</strong></a>
     </td>
     <td align="center" width="50%">
       <h3>🇧🇪 SPA-FRANCORCHAMPS</h3>
-      <img src="https://placehold.co/600x300/101827/38bdf8?text=SPA-FRANCORCHAMPS" alt="Spa circuit preview" width="100%">
+      <img src="spa.jpg" alt="Spa circuit preview" width="100%">
       <p>Take on the legendary Belgian circuit.</p>
-      <a href="https://activeaero.pages.dev/spa"><strong>PLAY SPA →</strong></a>
+      <a href="https://racentra.pages.dev/spa"><strong>PLAY SPA →</strong></a>
     </td>
   </tr>
 </table>
@@ -140,7 +140,8 @@ Features, gameplay systems and future plans may change as the project evolves.
 Feedback, suggestions and voluntary contributions are welcome.
 
 ---
-
+<h2>TO BE A PART OF RACENTRA</h2><br>
+<a href="https://github.com/sandeep-16-sf/racentra/discussions">JOIN THE DISSCUSIONS PAGE</a><br><br>
 <p align="center">
   <h2 align="center">RACENTRA</h2>
   <strong>BUILT THROUGH IDEAS. DRIVEN BY PASSION. POWERED BY THE COMMUNITY.</strong>
