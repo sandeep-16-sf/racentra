@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REPORT AN ISSUE — RACENTRA</title>
+  
+  <!-- Google Fonts: Anton (Impact-style display) & Inter (clean UI sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-dark: #120202;
+      --bg-crimson: #6e0d0d;
+      --accent-red: #ff1f2d;
+      --accent-red-glow: rgba(255, 31, 45, 0.55);
+      --accent-ember: #ff5520;
+      --card-bg: rgba(14, 4, 4, 0.76);
+      --card-border: rgba(255, 42, 42, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--bg-black) 0%, var(--bg-dark) 45%, var(--bg-crimson) 100%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Animated subtle pulsing radial glow behind the card */
+    .ambient-bg-glow {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(90vw, 850px);
+      height: min(90vw, 850px);
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(220, 20, 35, 0.26) 0%, rgba(110, 13, 13, 0.08) 45%, transparent 72%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: ambientPulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientPulse {
+      0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.7; }
+      100% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+    }
+
+    /* Mouse-following red spotlight (desktop) */
+    .mouse-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 35, 35, 0.14) 0%, transparent 65%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    /* Canvas for floating ember particles */
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle grid overlay for high-tech racing vibe */
+    .tech-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Display Typography */
+    .font-display {
+      font-family: 'Anton', 'Impact', sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Responsive glowing headline using clamp() */
+    .hero-title {
+      font-size: clamp(2.4rem, 7.5vw, 5.2rem);
+      line-height: 0.96;
+      color: #ff1f2d;
+      text-shadow:
+        0 0 18px rgba(255, 20, 35, 0.65),
+        0 0 42px rgba(180, 10, 20, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.85);
+      animation: titleGlow 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0% {
+        text-shadow:
+          0 0 14px rgba(255, 20, 35, 0.5),
+          0 0 28px rgba(180, 10, 20, 0.35),
+          0 4px 12px rgba(0, 0, 0, 0.85);
+      }
+      100% {
+        text-shadow:
+          0 0 22px rgba(255, 45, 45, 0.9),
+          0 0 54px rgba(220, 15, 25, 0.6),
+          0 4px 14px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    /* Animated Brand Badge */
+    .brand-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 10px 26px;
+      border-radius: 9999px;
+      background: rgba(20, 4, 4, 0.72);
+      border: 1px solid rgba(255, 45, 45, 0.45);
+      box-shadow: 0 0 22px rgba(255, 25, 35, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-badge::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      animation: badgeShine 4.5s infinite;
+    }
+
+    @keyframes badgeShine {
+      0%, 75% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    /* Glassmorphic Form Card */
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(180, 12, 22, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    .form-card:hover {
+      border-color: rgba(255, 50, 50, 0.48);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.82),
+        0 0 55px rgba(255, 25, 35, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Staggered Entrance Animation */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Dark Inputs */
+    .racentra-input {
+      width: 100%;
+      background: rgba(10, 2, 2, 0.82);
+      border: 1.5px solid rgba(255, 45, 45, 0.32);
+      border-radius: 14px;
+      color: #ffffff;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      min-height: 50px;
+      transition: all 0.25s ease;
+      outline: none;
+    }
+
+    .racentra-input::placeholder {
+      color: rgba(255, 200, 200, 0.38);
+    }
+
+    .racentra-input:hover {
+      border-color: rgba(255, 65, 65, 0.58);
+      background: rgba(18, 4, 4, 0.9);
+    }
+
+    .racentra-input:focus {
+      border-color: #ff2a36;
+      background: rgba(22, 4, 4, 0.95);
+      box-shadow: 0 0 0 3px rgba(255, 31, 45, 0.2), 0 0 20px rgba(255, 31, 45, 0.25);
+    }
+
+    /* Animated Focus Indicator Line */
+    .input-wrapper {
+      position: relative;
+    }
+
+    .focus-bar {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff1f2d, #ff6a00, #ff1f2d);
+      border-radius: 999px;
+      transform: translateX(-50%);
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .input-wrapper:focus-within .focus-bar {
+      width: calc(100% - 24px);
+    }
+
+    /* Interactive Severity Pill Toggles */
+    .severity-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(12, 3, 3, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      color: #d1d5db;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.22s ease;
+    }
+
+    .severity-pill:hover {
+      border-color: rgba(255, 70, 70, 0.45);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    input[type="radio"]:checked + .severity-pill[data-level="low"] {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #22c55e;
+      color: #86efac;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.32);
+    }
+
+    input[type="radio"]:checked + .severity-pill[data-level="medium"] {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: #f59e0b;
+      color: #fde68a;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+    }
+
+    input[type="radio"]:checked + .severity-pill[data-level="high"] {
+      background: rgba(249, 115, 22, 0.22);
+      border-color: #f97316;
+      color: #fdba74;
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.38);
+    }
+
+    input[type="radio"]:checked + .severity-pill[data-level="critical"] {
+      background: rgba(255, 31, 45, 0.26);
+      border-color: #ff1f2d;
+      color: #fecaca;
+      box-shadow: 0 0 20px rgba(255, 31, 45, 0.55);
+      animation: criticalPulse 1.8s infinite;
+    }
+
+    @keyframes criticalPulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(255, 31, 45, 0.45); }
+      50% { box-shadow: 0 0 24px rgba(255, 31, 45, 0.8); }
+    }
+
+    /* Custom Select Arrow */
+    select.racentra-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ff4d4d'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 18px;
+      padding-right: 42px;
+      cursor: pointer;
+    }
+
+    select.racentra-input option {
+      background-color: #140303;
+      color: #ffffff;
+    }
+
+    /* Primary Submit Button with Glowing Sweep */
+    .btn-send {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #8b0000 0%, #dc1420 55%, #ff3b1f 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 110, 90, 0.45);
+      border-radius: 16px;
+      min-height: 54px;
+      padding: 14px 32px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(220, 20, 32, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-send::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transition: left 0.55s ease;
+    }
+
+    .btn-send:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 12px 34px rgba(255, 45, 35, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-send:hover::before {
+      left: 140%;
+    }
+
+    .btn-send:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* Secondary Reset Button */
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 60, 60, 0.3);
+      color: #fca5a5;
+      border-radius: 16px;
+      min-height: 54px;
+      padding: 14px 26px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-reset:hover {
+      background: rgba(255, 40, 40, 0.14);
+      border-color: rgba(255, 70, 70, 0.65);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-reset:active {
+      transform: translateY(0);
+    }
+
+    /* Status dot pulse */
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff2a36;
+      box-shadow: 0 0 10px #ff2a36;
+      animation: dotBlink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Tablet & Landscape optimizations */
+    @media (min-width: 600px) and (max-width: 1024px) {
+      .form-card {
+        padding: 2rem;
+      }
+    }
+
+    @media (max-height: 540px) and (orientation: landscape) {
+      body {
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body class="px-4 py-8 sm:px-6 md:py-12">
+
+  <!-- Background Effects -->
+  <div class="ambient-bg-glow" aria-hidden="true"></div>
+  <div class="tech-grid" aria-hidden="true"></div>
+  <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center">
+
+    <!-- Branding Header -->
+    <header class="text-center mb-6 sm:mb-8 w-full stagger-item" style="animation-delay: 0.05s;">
+      <div class="brand-badge mb-5">
+        <div class="flex items-center gap-2">
+          <span class="status-dot"></span>
+          <span class="font-display text-lg sm:text-xl tracking-[0.18em] text-white">RACENTRA</span>
+        </div>
+        <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] text-red-300/90 uppercase">
+          A PRODUCT OF SFALXO
+        </span>
+      </div>
+
+      <h1 class="font-display hero-title">
+        REPORT AN ISSUE OR BUG
+      </h1>
+
+      <p class="mt-3 text-sm sm:text-base text-red-100/75 max-w-lg mx-auto leading-relaxed">
+        Help us make <strong class="text-white font-semibold">RACENTRA</strong> faster and smoother. Share any glitch, crash, or visual issue you spotted.
+      </p>
+    </header>
+
+    <!-- Glassmorphic Form Card -->
+    <section class="form-card w-full p-5 sm:p-8 md:p-10 stagger-item" id="tiltCard" style="animation-delay: 0.14s;">
+      <form id="issueForm" action="https://formsubmit.co/sfalxo@outlook.com" method="post" class="space-y-5 sm:space-y-6">
+
+        <!-- Name & Email Row (2-col on tablet/desktop, 1-col on mobile) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Name Field -->
+          <div class="stagger-item" style="animation-delay: 0.2s;">
+            <label for="Firstname" class="flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-red-300 mb-2">
+              <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a8.25 8.25 0 0115 0" />
+              </svg>
+              Name <span class="text-red-500">*</span>
+            </label>
+            <div class="input-wrapper">
+              <input
+                class="racentra-input"
+                id="Firstname"
+                name="Firstname"
+                type="text"
+                placeholder="Your full name"
+                required
+                autocomplete="name"
+              >
+              <span class="focus-bar"></span>
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="stagger-item" style="animation-delay: 0.26s;">
+            <label for="email" class="flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-red-300 mb-2">
+              <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0l-9.75 6.5-9.75-6.5" />
+              </svg>
+              E-Mail <span class="text-red-500">*</span>
+            </label>
+            <div class="input-wrapper">
+              <input
+                class="racentra-input"
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+              >
+              <span class="focus-bar"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issue Category Selector -->
+        <div class="stagger-item" style="animation-delay: 0.32s;">
+          <label for="Category" class="flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-red-300 mb-2">
+            <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581a2.25 2.25 0 003.182 0l4.318-4.318a2.25 2.25 0 000-3.182L11.159 3.659A2.25 2.25 0 009.568 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+            </svg>
+            Issue Category
+          </label>
+          <div class="input-wrapper">
+            <select id="Category" name="Category" class="racentra-input">
+              <option value="Bug / Crash">Bug / Crash</option>
+              <option value="UI / Visual Glitch">UI / Visual Glitch</option>
+              <option value="Performance / Lag">Performance / Lag</option>
+              <option value="Account / Login">Account / Login</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="focus-bar"></span>
+          </div>
+        </div>
+
+        <!-- Severity Pill Toggles -->
+        <div class="stagger-item" style="animation-delay: 0.38s;">
+          <span class="flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-red-300 mb-2.5">
+            <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            Severity Level
+          </span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <input type="radio" id="sev-low" name="Severity" value="Low" class="sr-only">
+              <label for="sev-low" class="severity-pill" data-level="low">Low</label>
+            </div>
+            <div>
+              <input type="radio" id="sev-medium" name="Severity" value="Medium" class="sr-only" checked>
+              <label for="sev-medium" class="severity-pill" data-level="medium">Medium</label>
+            </div>
+            <div>
+              <input type="radio" id="sev-high" name="Severity" value="High" class="sr-only">
+              <label for="sev-high" class="severity-pill" data-level="high">High</label>
+            </div>
+            <div>
+              <input type="radio" id="sev-critical" name="Severity" value="Critical" class="sr-only">
+              <label for="sev-critical" class="severity-pill" data-level="critical">Critical</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Textarea with Live Character Counter -->
+        <div class="stagger-item" style="animation-delay: 0.44s;">
+          <div class="flex items-center justify-between mb-2">
+            <label for="REPORT" class="flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-red-300">
+              <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+              </svg>
+              Report the Issue / Bug <span class="text-red-500">*</span>
+            </label>
+            <span id="charCount" class="text-xs font-medium text-red-200/60 tabular-nums">0 / 1000</span>
+          </div>
+          <div class="input-wrapper">
+            <textarea
+              class="racentra-input resize-y min-h-[140px]"
+              id="REPORT"
+              name="REPORT"
+              rows="5"
+              maxlength="1000"
+              placeholder="Describe what happened, what you expected to happen, and any steps to reproduce the issue..."
+              required
+            ></textarea>
+            <span class="focus-bar"></span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-2 flex flex-col sm:flex-row gap-3 sm:gap-4 stagger-item" style="animation-delay: 0.52s;">
+          <button type="submit" id="submitBtn" class="btn-send flex-1 flex items-center justify-center gap-2.5 text-sm sm:text-base">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+            </svg>
+            <span id="submitText">Send Report</span>
+          </button>
+
+          <button type="reset" class="btn-reset sm:w-auto w-full flex items-center justify-center gap-2 text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" />
+            </svg>
+            Reset
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-xs sm:text-sm text-red-200/55 tracking-wide stagger-item" style="animation-delay: 0.6s;">
+      <p>&copy; <span id="year">2026</span> <strong class="text-red-200/85 font-semibold">RACENTRA</strong> &mdash; A product of <strong class="text-red-200/85 font-semibold">SFALXO</strong></p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      // Set current year dynamically
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Live Character Counter for Report Textarea
+      const reportInput = document.getElementById('REPORT');
+      const charCount = document.getElementById('charCount');
+      const form = document.getElementById('issueForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const submitText = document.getElementById('submitText');
+
+      function updateCharCount() {
+        const len = reportInput.value.length;
+        charCount.textContent = `${len} / 1000`;
+        if (len > 900) {
+          charCount.classList.add('text-red-400');
+          charCount.classList.remove('text-red-200/60');
+        } else {
+          charCount.classList.remove('text-red-400');
+          charCount.classList.add('text-red-200/60');
+        }
+      }
+
+      reportInput.addEventListener('input', updateCharCount);
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          updateCharCount();
+          submitText.textContent = 'Send Report';
+          submitBtn.disabled = false;
+        }, 10);
+      });
+
+      // Visual feedback on submit (allows native FormSubmit POST)
+      form.addEventListener('submit', () => {
+        submitText.textContent = 'Sending...';
+        submitBtn.style.opacity = '0.85';
+      });
+
+      // Desktop Mouse-Following Ambient Glow
+      const mouseGlow = document.getElementById('mouseGlow');
+      const tiltCard = document.getElementById('tiltCard');
+      const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+      if (!isTouch) {
+        document.addEventListener('mousemove', (e) => {
+          mouseGlow.style.opacity = '1';
+          mouseGlow.style.left = `${e.clientX}px`;
+          mouseGlow.style.top = `${e.clientY}px`;
+        });
+
+        document.addEventListener('mouseleave', () => {
+          mouseGlow.style.opacity = '0';
+        });
+
+        // Subtle 3D Tilt Effect on Card
+        tiltCard.addEventListener('mousemove', (e) => {
+          const rect = tiltCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -2.2;
+          const rotateY = ((x - centerX) / centerX) * 2.2;
+          tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        tiltCard.addEventListener('mouseleave', () => {
+          tiltCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      // Floating Ember Particles Canvas
+      const canvas = document.getElementById('ember-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticle() {
+        return {
+          x: Math.random() * width,
+          y: height + Math.random() * 60,
+          radius: Math.random() * 2.4 + 0.8,
+          speedY: Math.random() * 0.75 + 0.25,
+          speedX: (Math.random() - 0.5) * 0.45,
+          alpha: Math.random() * 0.65 + 0.2,
+          color: Math.random() > 0.35 ? '255, 45, 45' : '255, 110, 35'
+        };
+      }
+
+      function initParticles() {
+        const count = window.innerWidth < 600 ? 22 : 42;
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const p = createParticle();
+          p.y = Math.random() * height;
+          particles.push(p);
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y -= p.speedY;
+          p.x += p.speedX;
+          p.alpha -= 0.0008;
+
+          if (p.y < -15 || p.alpha <= 0) {
+            particles[i] = createParticle();
+            continue;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = `rgba(${p.color}, 0.8)`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+      });
+
+      resizeCanvas();
+      initParticles();
+      animateParticles();
+    })();
+  </script>
+</body>
+</html>
